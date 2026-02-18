@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lost in Space | Emoji Roguelike</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&family=JetBrains+Mono:wght@700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <div class="ui-layer">
+      <!-- Joystick Zone (always present for logic, visible on touch) -->
+      <div id="joystick-zone" class="joystick-zone">
+        <div id="joystick-knob" class="joystick-knob"></div>
+      </div>
+      <!-- Main Menu -->
+      <div id="menu-screen" class="screen active">
+        <h1 class="pulse">Lost in Space</h1>
+        <div class="glass-panel"
+          style="padding: 40px; display: flex; flex-direction: column; gap: 20px; min-width: 300px; text-align: center;">
+          <button id="start-btn" class="btn btn-primary">Launch Vessel</button>
+          <button id="shop-btn" class="btn">Black Market</button>
+          <button id="settings-btn" class="btn">Settings</button>
+        </div>
+
+        <!-- Ad Banners on Front Page -->
+        <div class="ad-banner ad-banner-front">
+          <p>FREE CREDITS! DOWNLOAD "COSMIC CLICKER" NOW!</p>
+        </div>
+      </div>
+
+      <!-- Gameplay HUD -->
+      <div id="hud" class="hud" style="display: none;">
+        <div class="xp-bar-container">
+          <div id="xp-bar"></div>
+        </div>
+        <div class="hud-left glass-panel hud-stat neon-border">
+          LVL: <span id="level-display">1</span>
+        </div>
+        <div class="hud-right glass-panel hud-stat neon-border">
+          SHARDS: <span id="shard-display">0</span>
+        </div>
+        <div style="position: absolute; top: 100px; left: 50%; transform: translateX(-50%);"
+          class="glass-panel hud-stat">
+          TIME: <span id="timer-display">00:00</span>
+        </div>
+      </div>
+
+      <!-- Level Up Selection -->
+      <div id="upgrade-screen" class="screen">
+        <h2 style="font-size: 2.5rem; margin-bottom: 2rem; color: var(--neon-cyan);">Vessel Augmentation</h2>
+        <div id="upgrade-options" style="display: flex; gap: 20px;">
+          <!-- Options injected by JS -->
+        </div>
+      </div>
+
+      <!-- Game Over -->
+      <div id="gameover-screen" class="screen">
+        <h1 id="gameover-title">Mission Failure</h1>
+        <div class="glass-panel" style="padding: 40px; text-align: center;">
+          <p style="margin-bottom: 20px; font-size: 1.2rem; color: var(--text-secondary);">Your vessel was lost in the
+            void.</p>
+          <div style="margin-bottom: 30px;">
+            <p>Level Reached: <span id="final-level" class="highlight">1</span></p>
+            <p>Shards Salvaged: <span id="final-shards" class="highlight">0</span></p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 15px;">
+            <button id="revive-btn" class="btn btn-primary" style="width: 100%;">Watch Ad to Revive</button>
+            <button id="retry-btn" class="btn" style="width: 100%;">Return to Base</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meta Progression Shop -->
+      <div id="shop-screen" class="screen">
+        <div class="shop-header" style="width: 90%; max-width: 1000px;">
+          <h1>Black Market</h1>
+          <div class="glass-panel neon-border" style="padding: 10px 20px; font-weight: bold; color: var(--neon-cyan);">
+            TOTAL SHARDS: <span id="shop-shard-display">0</span>
+          </div>
+        </div>
+        <div class="shop-container">
+          <!-- Left: Ship Selection -->
+          <div class="glass-panel" style="padding: 20px; overflow-y: auto;">
+            <h3 style="margin-bottom: 15px; color: var(--neon-purple);">Hangar</h3>
+            <div id="ship-list">
+              <!-- Ship items injected by JS -->
+            </div>
+          </div>
+          <!-- Right: Upgrades for current ship -->
+          <div class="glass-panel" style="padding: 20px; overflow-y: auto;">
+            <h3 style="margin-bottom: 15px; color: var(--neon-cyan);">System Upgrades</h3>
+            <div id="upgrade-list" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+              <!-- Upgrades injected by JS -->
+            </div>
+          </div>
+        </div>
+        <button id="close-shop-btn" class="btn" style="margin-top: 20px;">Return to Menu</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>

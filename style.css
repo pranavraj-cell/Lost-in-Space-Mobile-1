@@ -1,0 +1,409 @@
+:root {
+    --neon-cyan: #00f3ff;
+    --neon-purple: #bc13fe;
+    --deep-space: #020205;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #e0e0e0;
+    --text-secondary: #94a3b8;
+    --accent-glow: 0 0 15px var(--neon-cyan);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--deep-space);
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+canvas {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+.ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.ui-layer>* {
+    pointer-events: auto;
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+.neon-border {
+    border: 1px solid var(--neon-cyan);
+    box-shadow: inset 0 0 10px rgba(0, 243, 255, 0.2), 0 0 15px rgba(0, 243, 255, 0.2);
+}
+
+/* Typography */
+h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    background: linear-gradient(to right, var(--neon-cyan), var(--neon-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(0, 243, 255, 0.5));
+    margin-bottom: 2rem;
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 32px;
+    background: transparent;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover:not(:disabled) {
+    background: var(--neon-cyan);
+    color: var(--deep-space);
+    box-shadow: 0 0 20px var(--neon-cyan);
+}
+
+.btn:disabled {
+    border-color: #444;
+    color: #444;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    border-color: var(--neon-purple);
+    color: var(--neon-purple);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--neon-purple);
+    box-shadow: 0 0 20px var(--neon-purple);
+}
+
+/* Screens */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* HUD */
+.hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+}
+
+.hud-stat {
+    padding: 10px 20px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.xp-bar-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+#xp-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan);
+    transition: width 0.3s ease;
+}
+
+/* Ad Banners */
+.ad-banner {
+    width: 728px;
+    height: 90px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px dashed #444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 0.8rem;
+    margin: 20px auto;
+    /* Centered horizontally */
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    /* Indicate interactivity */
+    transition: background 0.3s ease;
+}
+
+.ad-banner:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+.ad-banner::before {
+    content: "ADVERTISEMENT";
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    font-size: 0.6rem;
+    opacity: 0.5;
+}
+
+.ad-banner-front {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+
+/* Shop UI */
+.shop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.shop-container {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 20px;
+    width: 90%;
+    height: 70vh;
+}
+
+.ship-item {
+    padding: 15px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.ship-item.selected {
+    border-color: var(--neon-cyan);
+    background: rgba(0, 243, 255, 0.1);
+}
+
+.ship-item.locked {
+    filter: grayscale(1);
+    opacity: 0.6;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+}
+
+.pulse {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+/* --- Mobile / Responsive Tweaks --- */
+
+/* Joystick styles */
+.joystick-zone {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(0, 243, 255, 0.3);
+    border-radius: 50%;
+    touch-action: none;
+    display: none;
+
+    /* Hidden by default, shown via JS on touch devices */
+    &.visible {
+        display: block;
+    }
+
+    z-index: 100;
+}
+
+
+.joystick-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 243, 255, 0.5);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    box-shadow: 0 0 15px var(--neon-cyan);
+}
+
+/* Tablet / Mobile Layout */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    .screen {
+        padding: 20px;
+    }
+
+    /* Shop Layout: Stack Columns */
+    .shop-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        height: auto;
+        max-height: 70vh;
+        overflow-y: visible;
+        gap: 15px;
+    }
+
+
+    .shop-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        margin-bottom: 25px;
+    }
+
+    .shop-header .glass-panel {
+        width: 100%;
+        max-width: 300px;
+    }
+
+
+    /* HUD Layout: Compact */
+    .hud {
+        padding: 10px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .hud-stat {
+        font-size: 0.8rem;
+        padding: 5px 10px;
+    }
+
+    /* Center timer properly on small screens (override absolute) */
+    .hud>div:nth-child(4) {
+        /* The timer div */
+        position: static !important;
+        transform: none !important;
+        order: -1;
+        /* Move timer to top */
+        width: 100%;
+        text-align: center;
+        margin-bottom: 5px;
+    }
+
+    /* Make buttons bigger/easier to tap */
+    .btn {
+        padding: 16px 24px;
+        width: 100%;
+        /* Full width buttons on menus */
+        max-width: 300px;
+    }
+
+    /* Adjust Upgrade Screen */
+    #upgrade-options {
+        flex-direction: column;
+        align-items: center;
+        max-height: 60vh;
+        overflow-y: auto;
+        width: 100%;
+    }
+
+    #upgrade-options>div {
+        width: 100% !important;
+        max-width: 300px;
+    }
+
+    /* Better Ad Banner fit */
+    .ad-banner {
+        width: 90%;
+        max-width: 350px;
+        height: 60px;
+        font-size: 0.7rem;
+        margin: 10px auto;
+    }
+
+
+    /* Show joystick on small screens by default if we want, 
+       but JS detection is better. We'll leave it to JS. */
+}
